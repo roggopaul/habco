@@ -28,6 +28,7 @@
     <li><a href="contact.html">Contact</a></li>
     <li><a href="contact.html" class="btn-nav">Get a Quote ↗</a></li>
   </ul>
+  <button class="nav-mobile-toggle" aria-label="Toggle menu" onclick="this.previousElementSibling.classList.toggle('open')"><span></span><span></span><span></span></button>
 </nav>
 
 <!-- HERO -->
@@ -292,6 +293,31 @@
 const io = new IntersectionObserver((e)=>{e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('anim-visible');io.unobserve(x.target);}});},{threshold:0.08});
 document.querySelectorAll('.product-card,.why-item,.ind-card,.hero-stat').forEach((el,i)=>{el.classList.add('anim-ready');el.style.transitionDelay=`${(i%6)*60}ms`;io.observe(el);});
 document.querySelectorAll('.product-card').forEach(c=>{c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect();c.style.background=`radial-gradient(circle at ${e.clientX-r.left}px ${e.clientY-r.top}px,rgba(209,159,0,0.06),var(--bg) 70%)`;});c.addEventListener('mouseleave',()=>{c.style.background='';});});
+</script>
+
+<script>
+// Mobile nav — close on outside click or link tap
+document.addEventListener('click', function(e) {
+  const nav = document.querySelector('.nav-links');
+  const toggle = document.querySelector('.nav-mobile-toggle');
+  if (nav && nav.classList.contains('open') && !nav.contains(e.target) && e.target !== toggle && !toggle.contains(e.target)) {
+    nav.classList.remove('open');
+  }
+});
+document.querySelectorAll('.nav-links a').forEach(a => {
+  a.addEventListener('click', () => {
+    const nav = document.querySelector('.nav-links');
+    if (nav) nav.classList.remove('open');
+  });
+});
+// Animate hamburger icon
+document.querySelector('.nav-mobile-toggle').addEventListener('click', function() {
+  const spans = this.querySelectorAll('span');
+  const isOpen = document.querySelector('.nav-links').classList.contains('open');
+  spans[0].style.transform = isOpen ? 'rotate(45deg) translate(5px, 5px)' : '';
+  spans[1].style.opacity  = isOpen ? '0' : '';
+  spans[2].style.transform = isOpen ? 'rotate(-45deg) translate(5px, -5px)' : '';
+});
 </script>
 </body>
 </html>
